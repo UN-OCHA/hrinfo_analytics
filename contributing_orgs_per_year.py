@@ -49,7 +49,7 @@ def work(content, years):
     return years
 
 def update_worksheet_year(years, year, range, worksheet):
-    orgs = years[year]
+    orgs = years.get(year, [])
     orgs = sorted(orgs, key=str.lower)
     num_orgs = str(len(years[year])+2)
     org_cells = worksheet.range(range + num_orgs)
